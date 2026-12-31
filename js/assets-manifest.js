@@ -47,5 +47,18 @@ CPPC.MANIFEST = {
   "Jeton5.svg",
   "Jeton6.svg"
  ],
+ "trombines": [
+  "Bouillie.svg",
+  "Fifrelin.svg",
+  "Grincette.svg",
+  "Grok.svg",
+  "Le gobelin.webp",
+  "Mirka.svg",
+  "Moignon.svg",
+  "Pustule.svg",
+  "Ronchon.svg",
+  "Tartuffe.svg",
+  "Zébulon.svg"
+ ],
  "musique": false
 };

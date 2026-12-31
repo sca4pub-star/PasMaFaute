@@ -8,6 +8,5 @@ CPPC.characters = (() => {
   const goblin = (text, mood = 'calme') =>
     `<div class="speech goblin ${mood}"><div class="portrait"><img src="${CPPC.PATHS.gobelin}" alt="Le gobelin"></div><p>${esc(text)}</p></div>`;
   const power = id => CPPC.DATA.characters.pouvoirs.find(p => p.id === id);
-  const npcSrc = id => CPPC.PATHS.persos + id + '.svg';
-  return { lord, goblin, line, power, npcSrc };
+  return { lord, goblin, line, power };
 })();

@@ -97,53 +97,5 @@
     return true;
   };
 
-  /* ---------- Solo : le Seigneur juge les mots-clés des cartes et son humeur ---------- */
-  const S = {};
-  S.TOTAL = 5;
-  S.newGame = cards => S.newMission({ cards, n: 0, jetons: 3, hand: [] });
-  S.newMission = s => {
-    const m = pick(C.DATA.events.missions);
-    s.n++;
-    while (s.hand.length < 4) s.hand.push(draw(s.cards, s.hand));
-    return Object.assign(s, {
-      mission: m.mission, cata: pick(m.catastrophes), mood: rnd(C.DATA.characters.humeurs.length),
-      suspicion: 4 + Math.floor((s.n - 1) / 2), tries: 3, usedTags: [], usedNpc: [], redraw: true, phase: 'plaide', feedback: null
-    });
-  };
-  S.tags = title => (C.DATA.cards.excuses.find(c => c.titre === title) || { tags: [] }).tags;
-  S.judge = (s, cards, npcId) => {
-    const mood = C.DATA.characters.humeurs[s.mood], notes = [];
-    let pts = 1, liked = false, hated = false;
-    const all = cards.flatMap(S.tags);
-    cards.forEach(c => {
-      const t = S.tags(c);
-      if (t.some(x => mood.deteste.includes(x))) { pts -= 2; hated = true; notes.push(`« ${c} » l'irrite franchement.`); }
-      else if (t.some(x => mood.aime.includes(x))) { pts += 2; liked = true; notes.push(`« ${c} » lui plaît.`); }
-      else notes.push(`« ${c} » le laisse de marbre.`);
-    });
-    if (cards.length === 2) {
-      if (liked && !hated) { pts += 1; notes.push('Une histoire à deux étages : audacieux.'); }
-      if (hated) { pts -= 1; notes.push('Trop de détails, et pas les bons.'); }
-    }
-    if (all.some(t => s.usedTags.includes(t))) { pts -= 1; notes.push('Vous radotez : il a déjà entendu ce genre de chose.'); }
-    const npc = C.DATA.characters.secondaires.find(x => x.id === npcId);
-    if (npc) {
-      if (s.usedNpc.includes(npc.id)) { pts -= 2; notes.push('Encore le même suspect ? Louche.'); }
-      else if (npc.tags.some(t => all.includes(t))) { pts += 1; notes.push('Le coupable colle avec votre histoire.'); }
-      else notes.push('Le rapport avec le suspect lui échappe.');
-      s.usedNpc.push(npc.id);
-    }
-    s.usedTags.push(...all);
-    cards.forEach(c => { const i = s.hand.indexOf(c); if (i >= 0) s.hand.splice(i, 1); });
-    while (s.hand.length < 4) s.hand.push(draw(s.cards, s.hand.concat(cards)));
-    s.suspicion = Math.max(0, Math.min(8, s.suspicion - pts));
-    s.tries--;
-    s.feedback = { pts, notes };
-    if (s.suspicion === 0) s.phase = 'gracie';
-    else if (s.tries === 0) { s.jetons--; s.phase = 'noir'; }
-    return s;
-  };
-  S.redraw = s => { if (!s.redraw) return false; s.redraw = false; s.hand = []; while (s.hand.length < 4) s.hand.push(draw(s.cards, s.hand)); return true; };
-
-  C.rules = { rnd, pick, shuffle, draw, shared: R, solo: S };
+  C.rules = { rnd, pick, shuffle, draw, shared: R };
 })(typeof window !== 'undefined' ? window : globalThis);

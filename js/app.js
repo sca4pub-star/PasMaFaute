@@ -48,7 +48,6 @@
         ${saved ? '<button class="plank gold" data-a="shared.resume">Reprendre la partie<small>Appareil partagé, manche ' + saved.round + '</small></button>' : ''}
         <button class="plank" data-a="shared.setup">Un appareil partagé<small>3 à 8 joueurs, le jeu mène la partie</small></button>
         <button class="plank" data-a="table.open">Un téléphone par joueur<small>Chacun sa main, autour de la table</small></button>
-        <button class="plank" data-a="solo.start">Seul face au Seigneur<small>5 missions, 3 jetons de grâce</small></button>
         <button class="link" data-a="rules">Comment jouer ?</button>
       </div>`, { title: 'Jouer', back: 'home' });
   }
@@ -78,8 +77,6 @@
       <p>Chaque accusation l’entame. À zéro, plus question d’accuser : le dernier doit s’en sortir seul.</p>
       <h3>Fin de partie</h3>
       <p>Dès qu’un gobelin perd son troisième jeton. Gagne celui qui en a le plus, puis celui qui a le plus de bagou (les excuses réussies).</p>
-      <h3>Solo</h3>
-      <p>Le jeu ne peut pas entendre votre histoire : il juge les thèmes des cartes, le suspect choisi et l’humeur du Seigneur. Devinez ses goûts à partir de ce qu’il dit.</p>
       <button class="plank" data-a="close">Compris, chef</button>`);
   }
 
@@ -124,6 +121,16 @@
     sparks.appendChild(s);
   }
   document.body.classList.toggle('calme', CPPC.settings.calme);
+
+  /* quetes.txt et competences.txt : relus à chaque lancement quand le jeu est en ligne.
+     Accepte les fichiers enregistrés en UTF-8 ou en ANSI (Bloc-notes Windows). */
+  if (location.protocol.startsWith('http')) {
+    ['quetes', 'competences'].forEach(n => fetch(n + '.txt', { cache: 'no-cache' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => {
+      if (!b) return;
+      try { CPPC.TXT[n] = new TextDecoder('utf-8', { fatal: true }).decode(b); }
+      catch (e) { CPPC.TXT[n] = new TextDecoder('windows-1252').decode(b); }
+    }).catch(() => {}));
+  }
 
   /* En ligne : les fichiers data/*.json priment sur la copie de js/data.js. */
   if (location.protocol.startsWith('http')) {

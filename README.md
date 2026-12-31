@@ -24,8 +24,7 @@ invente une excuse, et peut accuser un autre gobelin. Excuse ratée : Regard Noi
 | Mode | Déroulement |
 |---|---|
 | Un appareil partagé (3 à 8) | Le jeu mène les manches. Seigneur tournant ou vote de la table. Fin au premier gobelin sans jeton. |
-| Un téléphone par joueur | Le fonctionnement d'origine : chacun a 3 cartes et 3 jetons. Une personne prend le pupitre du Seigneur. Les téléphones ne communiquent pas entre eux. |
-| Solo | 5 missions, 3 jetons. Le jeu n'écoute pas votre histoire : il note les thèmes des cartes, le suspect et l'humeur du Seigneur. |
+| Un téléphone par joueur | **Gobelin** : 3 têtes tirées de `trombines/` (les vies), 3 cartes (mise en page d'origine) et une compétence à usage unique. **Seigneur du Mal** : noms des joueurs, 3 vies chacun (une trombine différente par joueur ↔ crâne) et zone « Quête ». Les téléphones ne communiquent pas entre eux. |
 
 Détails : la **patience** baisse à chaque accusation (à zéro, on ne peut plus accuser). Chaque gobelin a un
 **pouvoir** utilisable une fois. Le **bagou** (excuses réussies) départage les ex aequo. Des **retournements** surgissent au hasard.
@@ -36,23 +35,29 @@ L'archive d'origine ne contenait pas `IMAGES/`, `COINS/` ni `SONS/` : les fichie
 | Vous avez | Faites |
 |---|---|
 | Vos cartes | Copiez-les dans `IMAGES/` (jpg, png, webp, gif, svg), supprimez les provisoires. Le nom du fichier est le titre affiché. |
-| Vos jetons | Copiez-les dans `COINS/` (au moins 3). |
+| Vos têtes de gobelins | Copiez-les dans `trombines/` (images carrées de préférence). Au moins 10 pour qu'aucun joueur ne partage la sienne. |
+| Vos jetons (appareil partagé) | Copiez-les dans `COINS/` (au moins 3). |
 | Vos cris | Remplacez `SONS/Cri1.mp3`, `Cri2.mp3`, `Cri3.mp3`. |
 | Une musique | `assets/music/ambiance.mp3` (sinon une ambiance est générée par le navigateur). |
 
 **Puis, obligatoirement pour les images et la musique**, mettez la liste à jour : ouvrez `outils/ajouter-mes-cartes.html`
 (aucune installation), ou lancez `python3 outils/maj_manifest.py`.
 
-Pour le mode solo, ajoutez les thèmes de vos cartes dans `data/cards.json`, par exemple
-`{"titre": "Une âme en échange", "tags": ["magie", "mort"]}`. Thèmes : animal, magie, nourriture, objet,
-personne, famille, noblesse, or, mort, lieu, bruit, meteo. Sans thème, une carte reste jouable mais neutre.
-
 `Frame2.png`, `Background.png` et `Bck.jpg` ne sont pas utilisés : envoyez-les pour les intégrer.
 
-## Modifier le contenu
+## Quêtes et compétences (mode « un téléphone par joueur »)
+- `quetes.txt` : une quête par ligne.
+- `competences.txt` : une compétence par ligne, `Nom | Définition` (le délimiteur est la barre verticale).
+
+Les lignes vides et celles qui commencent par `#` sont ignorées. En ligne (GitHub Pages ou serveur local),
+les fichiers sont relus à chaque lancement. En ouvrant `index.html` depuis le disque, le navigateur n'a pas
+le droit de les lire : la copie incluse dans `js/data.js` est utilisée. Un gobelin garde sa compétence
+jusqu'à « Nouvelle partie ».
+
+## Modifier le contenu (appareil partagé)
 - `data/events.json` : missions, catastrophes, retournements, répliques.
-- `data/cards.json` : thèmes des cartes, accusations.
-- `data/characters.json` : pouvoirs, suspects, humeurs.
+- `data/cards.json` : accusations.
+- `data/characters.json` : pouvoirs.
 
 En ligne, ces fichiers priment. En ouvrant `index.html` depuis le disque, c'est la copie de `js/data.js` qui sert.
 
@@ -61,7 +66,7 @@ En ligne, ces fichiers priment. En ouvrant `index.html` depuis le disque, c'est 
 |---|---|
 | `js/app.js` | Navigation, accueil, options, règles, effets |
 | `js/rules.js` | Règles et calculs (sans affichage) |
-| `js/game.js` / `table.js` / `solo.js` | Les trois modes |
+| `js/game.js` / `table.js` | Les deux modes |
 | `js/cards.js` / `characters.js` / `audio.js` | Cartes, personnages, sons |
 | `js/data.js` / `assets-manifest.js` | Chemins, contenu, liste des images |
 | `css/style.css` / `animations.css` | Apparence et animations |
@@ -78,5 +83,7 @@ En ligne, ces fichiers priment. En ouvrant `index.html` depuis le disque, c'est 
 | Anciennes pages PHP (référence, inutiles au jeu) | `original/` | Fournies |
 | 36 cartes, 6 jetons | `IMAGES/`, `COINS/` | **Provisoires** |
 | 3 cris | `SONS/` | **Provisoires** (synthèse) |
-| 8 suspects | `assets/images/characters/*.svg` | Créés |
+| Tête de gobelin et crâne des vies | `assets/images/characters/*.webp` | Tirés de l'illustration |
+| 11 trombines | `trombines/` | 10 **provisoires**, 1 tirée de l'illustration |
+| Quêtes et compétences | `quetes.txt`, `competences.txt` | Créées, à modifier librement |
 | Police Crimson Text | `assets/fonts/` | SIL Open Font License |

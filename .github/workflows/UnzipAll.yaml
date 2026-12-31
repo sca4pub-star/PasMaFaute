@@ -1,4 +1,5 @@
-name: Unzip all archives
+
+name: Unzip all archives flat
 
 on:
   push:
@@ -15,30 +16,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Find and unzip all archives
+      - name: Extract all ZIP files flat
+        shell: bash
         run: |
           set -e
           shopt -s nocaseglob
 
           while IFS= read -r -d '' f; do
-            echo "Extraction de : $f"
-
             dir=$(dirname "$f")
 
-            if unzip -o "$f" -d "$dir" \
-              -x '.github/*' '__MACOSX/*'; then
-              rm "$f"
-              echo "Archive supprimée : $f"
-            else
-              echo "Erreur extraction : $f"
-              exit 1
-            fi
+            echo "Extraction à plat : $f"
 
-          done < <(find . -type f -iname '*.zip' \
-            -not -path './.git/*' -print0)
+            unzip -Z1 "$f" | while IFS= read -r entry; do
+              [[ "$entry" == */ ]] && continue
+              [[ "$entry" == __MACOSX/* ]] && continue
+
+              filename=$(basename "$entry")
+
+              unzip -p "$f" "$entry" > "$dir/$filename"
+            done
+
+            rm "$f"
+
+          done < <(
+            find . -type f -iname '*.zip' \
+              -not -path './.git/*' -print0
+          )
 
       - name: Commit and push
         run: |
@@ -48,6 +53,6 @@ jobs:
           git add -A
 
           git diff --cached --quiet || {
-            git commit -m "Extract all ZIP archives"
+            git commit -m "Extract ZIP archives flat"
             git push
           }

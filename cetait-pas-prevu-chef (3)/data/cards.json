@@ -1,0 +1,297 @@
+{
+ "excuses": [
+  {
+   "titre": "Un poulet possédé",
+   "tags": [
+    "animal",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Un chat noir susceptible",
+   "tags": [
+    "animal"
+   ]
+  },
+  {
+   "titre": "Un dragon enrhumé",
+   "tags": [
+    "animal",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Une chèvre diplomate",
+   "tags": [
+    "animal"
+   ]
+  },
+  {
+   "titre": "Un corbeau bavard",
+   "tags": [
+    "animal",
+    "bruit"
+   ]
+  },
+  {
+   "titre": "Une araignée comptable",
+   "tags": [
+    "animal",
+    "or"
+   ]
+  },
+  {
+   "titre": "Ma pauvre grand-mère",
+   "tags": [
+    "famille",
+    "personne"
+   ]
+  },
+  {
+   "titre": "Un cousin très éloigné",
+   "tags": [
+    "famille",
+    "personne"
+   ]
+  },
+  {
+   "titre": "Un barde insistant",
+   "tags": [
+    "personne",
+    "bruit"
+   ]
+  },
+  {
+   "titre": "Un paladin trop poli",
+   "tags": [
+    "personne",
+    "noblesse"
+   ]
+  },
+  {
+   "titre": "Une sorcière en grève",
+   "tags": [
+    "personne",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Le percepteur des impôts",
+   "tags": [
+    "personne",
+    "or"
+   ]
+  },
+  {
+   "titre": "Un squelette syndiqué",
+   "tags": [
+    "mort",
+    "personne"
+   ]
+  },
+  {
+   "titre": "Un fantôme timide",
+   "tags": [
+    "mort",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Une potion mal étiquetée",
+   "tags": [
+    "magie",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Un grimoire lu à l'envers",
+   "tags": [
+    "magie",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Une baguette d'occasion",
+   "tags": [
+    "magie",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Une boule de cristal embuée",
+   "tags": [
+    "magie",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Un miroir menteur",
+   "tags": [
+    "magie",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Un tonneau d'hydromel",
+   "tags": [
+    "nourriture"
+   ]
+  },
+  {
+   "titre": "Un fromage très ancien",
+   "tags": [
+    "nourriture"
+   ]
+  },
+  {
+   "titre": "Une soupe qui regarde",
+   "tags": [
+    "nourriture",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Des champignons souriants",
+   "tags": [
+    "nourriture"
+   ]
+  },
+  {
+   "titre": "Une carte tachée",
+   "tags": [
+    "objet",
+    "lieu"
+   ]
+  },
+  {
+   "titre": "Une clé qui n'ouvre rien",
+   "tags": [
+    "objet"
+   ]
+  },
+  {
+   "titre": "Une chaussette orpheline",
+   "tags": [
+    "objet",
+    "famille"
+   ]
+  },
+  {
+   "titre": "Des pièces en chocolat",
+   "tags": [
+    "or",
+    "nourriture"
+   ]
+  },
+  {
+   "titre": "Une couronne empruntée",
+   "tags": [
+    "or",
+    "noblesse"
+   ]
+  },
+  {
+   "titre": "Un roi en pyjama",
+   "tags": [
+    "noblesse",
+    "personne"
+   ]
+  },
+  {
+   "titre": "Un pont beaucoup trop étroit",
+   "tags": [
+    "lieu"
+   ]
+  },
+  {
+   "titre": "Les toilettes du donjon",
+   "tags": [
+    "lieu"
+   ]
+  },
+  {
+   "titre": "Un marécage collant",
+   "tags": [
+    "lieu",
+    "animal"
+   ]
+  },
+  {
+   "titre": "Un orage très personnel",
+   "tags": [
+    "meteo"
+   ]
+  },
+  {
+   "titre": "Une éclipse imprévue",
+   "tags": [
+    "meteo",
+    "magie"
+   ]
+  },
+  {
+   "titre": "Le cor de guerre",
+   "tags": [
+    "bruit",
+    "objet"
+   ]
+  },
+  {
+   "titre": "Un éternuement royal",
+   "tags": [
+    "bruit",
+    "noblesse"
+   ]
+  }
+ ],
+ "accusations": [
+  {
+   "titre": "C'est lui qui avait la carte !",
+   "phrase": "Et il la tenait à l'envers, chef."
+  },
+  {
+   "titre": "Je l'ai vu faire, de mes yeux !",
+   "phrase": "Enfin, d'un œil. L'autre dormait."
+  },
+  {
+   "titre": "Il m'a dit que c'était votre idée",
+   "phrase": "Moi je n'ai fait qu'obéir à votre soi-disant ordre."
+  },
+  {
+   "titre": "C'est de famille, chez lui",
+   "phrase": "Son père avait déjà perdu un château."
+  },
+  {
+   "titre": "Il rigolait, chef !",
+   "phrase": "Pendant que vous étiez le sujet de la blague."
+  },
+  {
+   "titre": "Il m'a distrait avec une chanson",
+   "phrase": "Très entêtante. Vous l'auriez fredonnée aussi."
+  },
+  {
+   "titre": "Demandez-lui ce qu'il a dans ses poches",
+   "phrase": "Allez-y. Demandez. Il transpire déjà."
+  },
+  {
+   "titre": "Il m'a échangé sa mission contre la mienne",
+   "phrase": "Contre un navet. J'aime les navets."
+  },
+  {
+   "titre": "Il travaille pour le roi !",
+   "phrase": "Il dit « bonjour » aux gens. C'est suspect."
+  },
+  {
+   "titre": "Il a touché le bouton rouge",
+   "phrase": "Celui avec marqué « surtout pas »."
+  },
+  {
+   "titre": "C'est son jour de chance, pas le mien",
+   "phrase": "Il a disparu juste avant l'explosion."
+  },
+  {
+   "titre": "Il a juré sur votre cape",
+   "phrase": "Puis il s'est mouché dedans."
+  }
+ ]
+}

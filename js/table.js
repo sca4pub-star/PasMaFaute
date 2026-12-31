@@ -15,12 +15,13 @@
     });
     return list.length ? R.pick(list) : null;
   }
-  const player = i => ({ name: `Gobelin ${i + 1}`, lives: [true, true, true] });
+  const MAX = 5;
+  const player = i => ({ name: `Gobelin ${i + 1}`, lives: [true, true, true], patience: MAX });
   const loadLord = () => lord || (lord = store.get('lord', null) || { players: [0, 1, 2, 3].map(player), quest: '' });
   const saveLord = () => store.set('lord', lord);
 
   const faces = () => CPPC.MANIFEST.trombines;
-  const faceSrc = f => 'trombines/' + encodeURIComponent(f);
+  const faceSrc = f => CPPC.PATHS.trombines + encodeURIComponent(f);
   /* n trombines au hasard, différentes tant que le dossier en contient assez (en évitant `taken`). */
   function drawFaces(n, taken = []) {
     const out = [];
@@ -61,6 +62,7 @@
   }
   function seigneur() {
     loadLord();
+    lord.players.forEach(p => { if (p.patience === undefined) p.patience = MAX; });
     lord.players.forEach(p => { if (!faces().includes(p.face)) p.face = drawFaces(1, lord.players.map(x => x.face))[0]; });
     saveLord();
     ui.screen(`
@@ -72,9 +74,15 @@
       <ul class="roster">${lord.players.map((p, i) => `<li>
         <input data-player="${i}" value="${esc(p.name)}" maxlength="16" aria-label="Nom du joueur ${i + 1}">
         <div class="lives">${p.lives.map((alive, j) => `<button type="button" class="life" data-a="table.life" data-v="${i}-${j}" aria-label="Vie ${j + 1} : ${alive ? 'intacte' : 'perdue'}"><img src="${alive ? faceSrc(p.face) : CPPC.PATHS.crane}" alt=""></button>`).join('')}</div>
+        <div class="meter" role="group" aria-label="Patience envers ${esc(p.name)} : ${p.patience} sur ${MAX}">
+          <span>Patience</span>
+          <button type="button" class="step" data-a="table.pat" data-v="${i}:-1" aria-label="Moins de patience" ${p.patience ? '' : 'disabled'}>−</button>
+          <div>${Array.from({ length: MAX }, (_, k) => `<button type="button" class="seg ${k < p.patience ? 'on' : ''}" data-a="table.set" data-v="${i}:${k + 1}" aria-label="Patience ${k + 1}"></button>`).join('')}</div>
+          <button type="button" class="step" data-a="table.pat" data-v="${i}:1" aria-label="Plus de patience" ${p.patience < MAX ? '' : 'disabled'}>+</button>
+        </div>
       </li>`).join('')}</ul>
       <div class="actions"><button class="small-btn" data-a="table.add" ${lord.players.length >= 10 ? 'disabled' : ''}>+ Joueur</button><button class="small-btn" data-a="table.remove" ${lord.players.length <= 1 ? 'disabled' : ''}>− Joueur</button></div>
-      <button class="link" data-a="table.reviveask">Rendre toutes les vies</button>
+      <button class="link" data-a="table.reviveask">Rendre vies et patience</button>
       <button class="link" data-a="table.faces">Changer les trombines</button>`, { title: 'Le Seigneur du Mal', back: 'table.open', key: 'tl' });
   }
   document.addEventListener('input', e => {
@@ -115,9 +123,11 @@
     },
     'table.life': v => { const [i, j] = v.split('-').map(Number); const l = lord.players[i].lives; l[j] = !l[j]; saveLord(); seigneur(); },
     'table.faces': () => { const f = drawFaces(lord.players.length); lord.players.forEach((p, i) => p.face = f[i]); saveLord(); audio.sfx('magie'); seigneur(); },
+    'table.pat': v => { const [i, d] = v.split(':').map(Number), p = lord.players[i]; p.patience = Math.max(0, Math.min(MAX, p.patience + d)); saveLord(); seigneur(); },
+    'table.set': v => { const [i, n] = v.split(':').map(Number); lord.players[i].patience = n; saveLord(); seigneur(); },
     'table.add': () => { lord.players.push(player(lord.players.length)); saveLord(); seigneur(); },
     'table.remove': () => { lord.players.pop(); saveLord(); seigneur(); },
-    'table.reviveask': () => ui.modal('<h2>Rendre toutes les vies ?</h2><button class="plank" data-a="table.revive">Oui</button><button class="plank gold" data-a="close">Non</button>'),
-    'table.revive': () => { lord.players.forEach(p => p.lives = [true, true, true]); saveLord(); seigneur(); }
+    'table.reviveask': () => ui.modal('<h2>Rendre vies et patience ?</h2><button class="plank" data-a="table.revive">Oui</button><button class="plank gold" data-a="close">Non</button>'),
+    'table.revive': () => { lord.players.forEach(p => { p.lives = [true, true, true]; p.patience = MAX; }); saveLord(); seigneur(); }
   });
 })();

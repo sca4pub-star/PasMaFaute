@@ -68,7 +68,7 @@
 
   function rules() {
     ui.modal(`<h2>Règles</h2>
-      <p>Le Seigneur des Ténèbres confie une mission. Elle tourne à la catastrophe. Il veut un coupable.</p>
+      <p>Le Seigneur du Mal confie une mission. Elle tourne à la catastrophe. Il veut un coupable.</p>
       <h3>Se défendre</h3>
       <p>Le gobelin accusé choisit une carte et invente une excuse qui l’utilise. Il peut ensuite accuser un autre gobelin, qui doit se défendre à son tour.</p>
       <h3>Le verdict</h3>
@@ -121,6 +121,45 @@
     sparks.appendChild(s);
   }
   document.body.classList.toggle('calme', CPPC.settings.calme);
+
+  /* Sur github.io, on lit la vraie liste des fichiers du dépôt (public) : le jeu suit alors le contenu
+     des dossiers quel que soit le réglage de Pages, et même si leurs majuscules diffèrent.
+     Une seule requête, gratuite ; en cas d'échec, js/assets-manifest.js reste utilisé. */
+  CPPC.PATHS.trombines = CPPC.PATHS.trombines || 'trombines/';
+  function applyListing(paths) {
+    const img = /\.(jpe?g|png|gif|webp|svg)$/i, snd = /\.(mp3|wav|ogg|m4a)$/i;
+    [['cartes', 'images', img], ['jetons', 'coins', img], ['trombines', 'trombines', img], ['sons', 'sons', snd]].forEach(([key, dir, ext]) => {
+      const found = paths.filter(p => { const s = p.split('/'); return s.length === 2 && s[0].toLowerCase() === dir && s[1][0] !== '.' && ext.test(s[1]); });
+      if (!found.length) return;
+      CPPC.PATHS[key] = found[0].split('/')[0] + '/';
+      CPPC.MANIFEST[key] = found.filter(p => p.startsWith(CPPC.PATHS[key])).map(p => p.split('/')[1]).sort((a, b) => a.localeCompare(b));
+    });
+  }
+  const host = location.hostname;
+  if (host.endsWith('.github.io')) {
+    const owner = host.slice(0, -'.github.io'.length);
+    const first = location.pathname.split('/')[1];
+    const repo = first && !first.includes('.') ? first : host;
+    const saved = store.get('listing.' + repo, null);
+    if (saved) applyListing(saved);
+    fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.tree) return;
+        const paths = d.tree.filter(x => x.type === 'blob' && x.path.split('/').length === 2).map(x => x.path);
+        store.set('listing.' + repo, paths); applyListing(paths);
+      }).catch(() => {});
+  }
+
+  /* Une image introuvable est signalée à l'écran avec son chemin. */
+  document.addEventListener('error', e => {
+    const el = e.target;
+    if (el.tagName !== 'IMG' || !el.closest('#game')) return;
+    let box = $('#missing');
+    if (!box) { box = document.createElement('div'); box.id = 'missing'; document.body.appendChild(box); box.onclick = () => box.remove(); }
+    box.textContent = 'Image introuvable : ' + decodeURIComponent(el.getAttribute('src')) + ' (toucher pour fermer)';
+    box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:40;background:#a62f36;color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:.95rem;overflow-wrap:anywhere';
+  }, true);
 
   /* quetes.txt et competences.txt : relus à chaque lancement quand le jeu est en ligne.
      Accepte les fichiers enregistrés en UTF-8 ou en ANSI (Bloc-notes Windows). */

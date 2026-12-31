@@ -4,7 +4,7 @@ CPPC.characters = (() => {
   const line = k => CPPC.rules.pick(CPPC.DATA.events.reactions[k]);
   /* humeur : calme | colere | content */
   const lord = (text, mood = 'calme') =>
-    `<div class="speech lord ${mood}"><div class="portrait"><img src="${CPPC.PATHS.seigneur}" alt="Le Seigneur des Ténèbres"><i></i><i></i></div><p>${esc(text)}</p></div>`;
+    `<div class="speech lord ${mood}"><div class="portrait"><img src="${CPPC.PATHS.seigneur}" alt="Le Seigneur du Mal"><i></i><i></i></div><p>${esc(text)}</p></div>`;
   const goblin = (text, mood = 'calme') =>
     `<div class="speech goblin ${mood}"><div class="portrait"><img src="${CPPC.PATHS.gobelin}" alt="Le gobelin"></div><p>${esc(text)}</p></div>`;
   const power = id => CPPC.DATA.characters.pouvoirs.find(p => p.id === id);

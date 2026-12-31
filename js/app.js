@@ -45,11 +45,12 @@
     ui.screen(`
       ${CPPC.characters.goblin('Comment on s’organise, cette fois ? Que je sache qui accuser.')}
       <div class="menu">
-        ${saved ? '<button class="plank gold" data-a="shared.resume">Reprendre la partie<small>Appareil partagé, manche ' + saved.round + '</small></button>' : ''}
-        <button class="plank" data-a="shared.setup">Un appareil partagé<small>3 à 8 joueurs, le jeu mène la partie</small></button>
         <button class="plank" data-a="table.open">Un téléphone par joueur<small>Chacun sa main, autour de la table</small></button>
+        <button class="plank" data-a="shared.setup">Un appareil partagé<small>3 à 8 joueurs, le jeu mène la partie</small></button>
+        ${saved ? '<button class="plank resume" data-a="shared.resume">Reprendre la partie<small>Appareil partagé, manche ' + (+saved.round) + '</small></button>' : ''}
         <button class="link" data-a="rules">Comment jouer ?</button>
-      </div>`, { title: 'Jouer', back: 'home' });
+      </div>
+      <figure class="qr"><img src="assets/images/icons/qr-code.png" alt="QR code du jeu" width="900" height="900"><figcaption>Scannez pour ouvrir le jeu</figcaption></figure>`, { title: 'Jouer', back: 'home' });
   }
 
   function options() {
@@ -126,6 +127,9 @@
      des dossiers quel que soit le réglage de Pages, et même si leurs majuscules diffèrent.
      Une seule requête, gratuite ; en cas d'échec, js/assets-manifest.js reste utilisé. */
   CPPC.PATHS.trombines = CPPC.PATHS.trombines || 'trombines/';
+  CPPC.PATHS.parchemin = 'assets/images/icons/parchemin.webp';
+  CPPC.MANIFEST.sons = CPPC.MANIFEST.sons || [];
+  CPPC.MANIFEST.trombines = CPPC.MANIFEST.trombines || [];
   function applyListing(paths) {
     const img = /\.(jpe?g|png|gif|webp|svg)$/i, snd = /\.(mp3|wav|ogg|m4a)$/i;
     [['cartes', 'images', img], ['jetons', 'coins', img], ['trombines', 'trombines', img], ['sons', 'sons', snd]].forEach(([key, dir, ext]) => {

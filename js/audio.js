@@ -33,7 +33,11 @@ CPPC.audio = (() => {
   };
   const sfx = n => { if (S().sons) fx[n](S().volume); };
   const carte = () => file(CPPC.PATHS.carte);
-  const cri = i => file(CPPC.PATHS.cris[i % CPPC.PATHS.cris.length]);
+  /* Cris : tous les sons de SONS/. Jusqu'à 3, le cri dépend de la position (comme à l'origine) ; au-delà, au hasard. */
+  const cri = i => {
+    const l = CPPC.MANIFEST.sons;
+    if (l.length) file(CPPC.PATHS.sons + encodeURIComponent(l.length > 3 ? l[Math.floor(Math.random() * l.length)] : l[i % l.length]));
+  };
   function beat() {
     const v = .07 * S().volume, scale = [220, 261.6, 293.7, 329.6, 349.2, 415.3, 440];
     if (step % 16 === 0) tone([110, 87.3, 98, 82.4][(step / 16) % 4], 6, 'sine', v * 2);

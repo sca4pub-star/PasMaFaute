@@ -60,6 +60,26 @@
         </div>
       </div>`, { title: 'Ma main', back: 'table.open', key: 'tg' });
   }
+  /* Cinq bougies : allumées = patience restante. Toucher la dernière allumée l'éteint. */
+  function candle(lit, k) {
+    const h = 34 - [0, 6, 2, 8, 4][k], top = 62 - h;
+    return `<svg viewBox="0 0 40 76" aria-hidden="true">
+      ${lit ? `<ellipse class="halo" cx="20" cy="${top - 10}" rx="19" ry="17"/>
+        <g class="fire" style="animation-delay:-${k * .23}s"><path class="f1" d="M20 ${top - 24}C30 ${top - 12} 29 ${top - 3} 20 ${top - 2}C11 ${top - 3} 10 ${top - 12} 20 ${top - 24}Z"/><path class="f2" d="M20 ${top - 14}C25 ${top - 8} 24 ${top - 3} 20 ${top - 3}C16 ${top - 3} 15 ${top - 8} 20 ${top - 14}Z"/></g>`
+        : `<path class="smoke" d="M20 ${top - 4}c-7-6 7-10 0-17s3-8 3-8"/>`}
+      <path class="wax" d="M10 ${top + 2}Q20 ${top - 3} 30 ${top + 2}V64H10Z"/>
+      <path class="drip" d="M10 ${top + 2}Q20 ${top + 7} 30 ${top + 2}V${top + 11}q-3 4-5 0V${top + 6}q-5 2-8 1v11q-3 4-5 0Z"/>
+      <path class="wick" d="M20 ${top}v-5"/>
+      <path class="holder" d="M4 63h32l-4 7H8ZM14 70h12l3 5H11Z"/>
+    </svg>`;
+  }
+  function meter(p, i) {
+    return `<div class="meter ${p.patience ? '' : 'rage'}" role="group" aria-label="Patience envers ${esc(p.name)} : ${p.patience} sur ${MAX}">
+      <span class="meter-label">${p.patience ? `Patience <b>${p.patience}/${MAX}</b>` : '<b>0 : fureur !</b>'}</span>
+      <div class="candles">${Array.from({ length: MAX }, (_, k) => `<button type="button" class="candle ${k < p.patience ? 'on' : ''}" data-a="table.set" data-v="${i}:${k + 1}" aria-label="Patience ${k + 1}">${candle(k < p.patience, k)}</button>`).join('')}</div>
+    </div>`;
+  }
+
   function seigneur() {
     loadLord();
     lord.players.forEach(p => { if (p.patience === undefined) p.patience = MAX; });
@@ -74,12 +94,7 @@
       <ul class="roster">${lord.players.map((p, i) => `<li>
         <input data-player="${i}" value="${esc(p.name)}" maxlength="16" aria-label="Nom du joueur ${i + 1}">
         <div class="lives">${p.lives.map((alive, j) => `<button type="button" class="life" data-a="table.life" data-v="${i}-${j}" aria-label="Vie ${j + 1} : ${alive ? 'intacte' : 'perdue'}"><img src="${alive ? faceSrc(p.face) : CPPC.PATHS.crane}" alt=""></button>`).join('')}</div>
-        <div class="meter" role="group" aria-label="Patience envers ${esc(p.name)} : ${p.patience} sur ${MAX}">
-          <span>Patience</span>
-          <button type="button" class="step" data-a="table.pat" data-v="${i}:-1" aria-label="Moins de patience" ${p.patience ? '' : 'disabled'}>−</button>
-          <div>${Array.from({ length: MAX }, (_, k) => `<button type="button" class="seg ${k < p.patience ? 'on' : ''}" data-a="table.set" data-v="${i}:${k + 1}" aria-label="Patience ${k + 1}"></button>`).join('')}</div>
-          <button type="button" class="step" data-a="table.pat" data-v="${i}:1" aria-label="Plus de patience" ${p.patience < MAX ? '' : 'disabled'}>+</button>
-        </div>
+        ${meter(p, i)}
       </li>`).join('')}</ul>
       <div class="actions"><button class="small-btn" data-a="table.add" ${lord.players.length >= 10 ? 'disabled' : ''}>+ Joueur</button><button class="small-btn" data-a="table.remove" ${lord.players.length <= 1 ? 'disabled' : ''}>− Joueur</button></div>
       <button class="link" data-a="table.reviveask">Rendre vies et patience</button>
@@ -123,8 +138,12 @@
     },
     'table.life': v => { const [i, j] = v.split('-').map(Number); const l = lord.players[i].lives; l[j] = !l[j]; saveLord(); seigneur(); },
     'table.faces': () => { const f = drawFaces(lord.players.length); lord.players.forEach((p, i) => p.face = f[i]); saveLord(); audio.sfx('magie'); seigneur(); },
-    'table.pat': v => { const [i, d] = v.split(':').map(Number), p = lord.players[i]; p.patience = Math.max(0, Math.min(MAX, p.patience + d)); saveLord(); seigneur(); },
-    'table.set': v => { const [i, n] = v.split(':').map(Number); lord.players[i].patience = n; saveLord(); seigneur(); },
+    'table.set': v => {
+      const [i, n] = v.split(':').map(Number), p = lord.players[i];
+      p.patience = p.patience === n ? n - 1 : n;
+      if (!p.patience) { audio.sfx('gong'); ui.shake(); }
+      saveLord(); seigneur();
+    },
     'table.add': () => { lord.players.push(player(lord.players.length)); saveLord(); seigneur(); },
     'table.remove': () => { lord.players.pop(); saveLord(); seigneur(); },
     'table.reviveask': () => ui.modal('<h2>Rendre vies et patience ?</h2><button class="plank" data-a="table.revive">Oui</button><button class="plank gold" data-a="close">Non</button>'),

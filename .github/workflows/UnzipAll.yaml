@@ -2,10 +2,10 @@
 name: Unzip all archives flat
 
 on:
-  push:
-    paths:
-      - '**/*.zip'
-      - '*.zip'
+  #push:
+  #  paths:
+  #    - '**/*.zip'
+  #    - '*.zip'
   workflow_dispatch:
 
 permissions:

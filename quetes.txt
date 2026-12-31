@@ -30,3 +30,291 @@ Garder l'œuf de dragon bien au chaud.
 Infiltrer le bal du roi sans se faire remarquer.
 Réparer le pont-levis.
 Collecter l'impôt maléfique auprès des fantômes.
+Rapporter une dent de dragon adulte.
+Infiltrer la forteresse des paladins.
+Saboter les réserves de nourriture du royaume.
+Capturer un griffon sauvage.
+Dérober le médaillon du grand inquisiteur.
+Explorer les ruines de l'ancien royaume maudit.
+Récupérer l'épée légendaire du roi Arthur.
+Empoisonner la source d'eau du camp ennemi.
+Libérer les démons enfermés sous la montagne.
+Voler les plans de défense de la capitale.
+Capturer un chevalier de la garde royale.
+Détruire le pont menant au village des elfes.
+Récupérer le crâne du premier roi des hommes.
+Infiltrer le monastère des moines guerriers.
+Rapporter une écaille du dragon rouge.
+Dérober le livre des sorts interdits.
+Saboter les catapultes de l'armée royale.
+Capturer un sorcier vivant pour les expériences.
+Explorer la crypte des anciens nécromanciens.
+Récupérer la clé de la prison royale.
+Détruire l'autel sacré des paladins.
+Voler les réserves d'or du temple des nains.
+Rapporter le cœur d'un golem de pierre.
+Infiltrer le campement des mercenaires.
+Capturer trois loups-garous dans la forêt noire.
+Récupérer la bannière du roi ennemi.
+Dérober les œufs du nid de wyvernes.
+Saboter les réserves de potions des magiciens.
+Explorer les souterrains de la cité royale.
+Rapporter une corne de licorne.
+Libérer les prisonniers du donjon voisin.
+Détruire les runes protectrices de la tour des mages.
+Capturer un géant des montagnes.
+Voler le sceptre du grand prêtre.
+Récupérer la pierre de sang du cimetière maudit.
+Infiltrer le palais royal pendant le banquet.
+Saboter les armes de la garde du roi.
+Rapporter une fiole de sang de vampire ancien.
+Explorer le temple oublié de la déesse de la guerre.
+Capturer le maître des assassins du royaume.
+Dérober les parchemins de téléportation des archimages.
+Détruire les statues protectrices de la cité des elfes.
+Récupérer le bouclier enchanté du champion royal.
+Infiltrer la guilde des aventuriers.
+Rapporter une griffe de basilic.
+Libérer le dragon emprisonné dans la montagne.
+Saboter les réserves de poudre des ingénieurs royaux.
+Capturer un prêtre capable de ressusciter les morts.
+Voler la couronne de la reine des elfes.
+Explorer le labyrinthe sous le château abandonné.
+Rapporter le venin d'une araignée géante.
+Détruire le phare magique qui protège la côte.
+Infiltrer la tour de l'archimage.
+Récupérer la relique cachée dans le tombeau du roi.
+Capturer un chevalier dragon vivant.
+Dérober les cartes militaires du royaume.
+Saboter le rituel de protection de la capitale.
+Rapporter trois pierres runiques du cercle des druides.
+Libérer les prisonniers de la forteresse naine.
+Détruire les portes enchantées de la cité céleste.
+Capturer le chef de la garde royale.
+Voler les grimoires de la bibliothèque interdite.
+Explorer les profondeurs du marais des damnés.
+Rapporter une plume de phénix.
+Saboter le ravitaillement de l'armée royale.
+Infiltrer le château du duc de lumière.
+Récupérer la gemme magique du sanctuaire oublié.
+Capturer un démon de rang supérieur.
+Détruire les tours de guet de la frontière nord.
+Voler les reliques sacrées du temple solaire.
+Explorer les catacombes sous la capitale.
+Rapporter une tête de troll des montagnes.
+Libérer les prisonniers du camp des paladins.
+Saboter les défenses magiques du château royal.
+Capturer le maître des runes naines.
+Dérober le parchemin de résurrection du grand prêtre.
+Détruire le cercle d'invocation des anges.
+Récupérer l'armure légendaire du héros disparu.
+Infiltrer la cité fortifiée des hommes.
+Rapporter le venin d'un serpent des abysses.
+Capturer un griffon royal.
+Voler les plans secrets de la forteresse céleste.
+Détruire les statues des anciens dieux.
+Explorer la tombe du dernier empereur.
+Rapporter une pierre d'âme du royaume des morts.
+Saboter le rituel de couronnement du nouveau roi.
+Libérer les démons enfermés dans la prison sacrée.
+Capturer le dragon gardien du trésor royal.
+Dérober la clé du portail infernal.
+Détruire les protections magiques de la tour blanche.
+Rapporter le cœur gelé du géant des glaces.
+Infiltrer le sanctuaire des prêtres de lumière.
+Récupérer le livre des prophéties interdites.
+Capturer le commandant de l'armée royale.
+Saboter les réserves d'armes de la capitale.
+Explorer les ruines de la cité engloutie.
+Rapporter le crâne du roi des liches.
+Voler l'anneau de pouvoir du grand mage.
+Détruire le sceau qui retient l'armée des morts.
+Capturer la princesse héritière avant son mariage.
+Récupérer le sceptre des sept enfers.
+Infiltrer le conseil secret des magiciens.
+Rapporter le cœur d'un dragon noir.
+Infiltrer la citadelle des sept archimages et dérober leur grimoire ancestral.
+Capturer le dragon noir qui terrorise les terres du Nord.
+Récupérer l'épée maudite enfouie sous le champ de bataille des anciens rois.
+Détruire les cinq cristaux protégeant la capitale des hommes.
+Voler le cœur de cristal du golem royal.
+Assassiner le grand maître de l'ordre des paladins.
+Pénétrer dans le royaume des morts et rapporter une pierre d'âme.
+Capturer le démon qui garde les portes du septième enfer.
+Dérober la couronne immortelle du roi des liches.
+Saboter le rituel d'invocation des anges célestes.
+Récupérer le sang du dernier dragon ancien.
+Détruire le portail reliant le royaume des elfes au monde des esprits.
+Infiltrer la forteresse volante des chevaliers célestes.
+Capturer le grand nécromancien sans détruire son laboratoire.
+Voler les sept sceaux protégeant le tombeau du premier empereur.
+Récupérer le marteau sacré dans les profondeurs de la montagne naine.
+Détruire l'arbre de vie qui protège la forêt enchantée.
+Infiltrer le sanctuaire interdit des druides et voler leur relique sacrée.
+Capturer le griffon royal sans endommager ses ailes.
+Dérober le parchemin capable de contrôler les tempêtes.
+Explorer la cité souterraine des démons et rapporter son emblème royal.
+Détruire les runes qui rendent invincible le champion du royaume.
+Récupérer l'œil du basilic millénaire.
+Infiltrer le palais des vampires et voler le sceptre de leur souverain.
+Capturer la reine des araignées géantes dans son repaire.
+Dérober la flamme éternelle du temple solaire.
+Détruire les trois autels qui maintiennent le bouclier magique du royaume.
+Récupérer la lance forgée dans le cœur d'un volcan.
+Infiltrer le conseil des rois et remplacer le traité d'alliance.
+Capturer le maître des ombres qui dirige la guilde des assassins.
+Voler la carte menant au trésor du premier dragon.
+Détruire le cristal qui alimente les défenses de la cité céleste.
+Rapporter une écaille du dragon primordial.
+Récupérer le masque du dieu oublié dans son temple englouti.
+Infiltrer la prison dimensionnelle et libérer le démon ancestral.
+Capturer le roi des trolls dans sa forteresse montagneuse.
+Dérober le livre des morts dans la bibliothèque des âmes.
+Détruire le pont magique reliant les royaumes humains et elfes.
+Récupérer la couronne de glace dans le palais du géant du Nord.
+Infiltrer la tour des prophètes et voler leurs visions du futur.
+Capturer le phénix gardien du sanctuaire des flammes.
+Détruire les quatre piliers qui protègent le château du roi.
+Rapporter le cœur d'un kraken vivant.
+Dérober l'anneau des neuf royaumes au grand mage.
+Infiltrer la forteresse des chasseurs de dragons et libérer leurs prisonniers.
+Capturer le général des armées célestes.
+Récupérer la clé du tombeau des dieux anciens.
+Détruire le rituel qui rend immortel le roi ennemi.
+Voler le sceptre du maître des démons dans les abysses.
+Explorer les ruines du royaume englouti et rapporter son trésor royal.
+Capturer le dragon gardien des portes infernales.
+Dérober les plans secrets de la forteresse naine.
+Détruire le cercle de protection de la capitale des elfes.
+Récupérer la pierre de résurrection dans le tombeau du premier roi.
+Infiltrer le sanctuaire des anges et voler leur épée sacrée.
+Capturer le seigneur vampire dans son château.
+Rapporter le cœur gelé du titan des glaces.
+Détruire les cinq statues qui maintiennent le pacte des anciens dieux.
+Voler la bannière sacrée de l'armée des paladins.
+Explorer les profondeurs du volcan noir et récupérer la gemme ardente.
+Capturer le dernier dragon blanc vivant.
+Infiltrer la cité des morts et dérober le sceptre du roi squelette.
+Détruire le sceau qui emprisonne le dieu de la guerre.
+Récupérer la tête du colosse de pierre dans les montagnes interdites.
+Voler le grimoire personnel du Seigneur des Abysses.
+Capturer le chef des chevaliers dragons lors de son entraînement.
+Détruire le cristal de protection de la tour des archimages.
+Infiltrer la capitale ennemie et voler les plans de son armée.
+Rapporter le sang d'un démon supérieur.
+Récupérer la clé du portail menant au royaume des ombres.
+Capturer la sorcière immortelle dans sa tour maudite.
+Dérober le cœur magique du château des elfes.
+Détruire les trois statues gardant l'entrée du temple interdit.
+Explorer le labyrinthe des titans et rapporter son artefact.
+Capturer le gardien du trésor des sept dragons.
+Voler la couronne du roi des géants.
+Récupérer le dernier fragment de l'épée du chaos.
+Infiltrer la forteresse des anges déchus et voler leur bannière.
+Détruire le rituel de protection du trône royal.
+Rapporter une corne du démon des montagnes.
+Capturer le maître des golems dans son atelier secret.
+Dérober le parchemin qui révèle l'emplacement des sept enfers.
+Explorer le royaume souterrain des nains noirs et voler leur trésor.
+Détruire les quatre cristaux qui maintiennent le portail des démons.
+Récupérer le cœur du dragon gardien du monde.
+Infiltrer la tour du roi-sorcier et voler son sceptre.
+Capturer le champion immortel de l'ordre solaire.
+Rapporter la pierre de pouvoir cachée dans le temple des anciens.
+Détruire le bouclier magique qui protège le palais impérial.
+Voler le livre des pactes démoniaques dans les archives royales.
+Capturer le roi des gobelins rebelles dans son camp fortifié.
+Récupérer l'armure du premier chevalier noir.
+Infiltrer le sanctuaire des sept dieux et dérober leur relique commune.
+Détruire la source de magie qui alimente la capitale.
+Rapporter le crâne du dragon originel depuis les terres interdites.
+Capturer le grand maître des élémentaires dans son royaume.
+Voler la gemme du temps gardée par les mages éternels.
+Détruire le sceau qui protège le dernier sanctuaire des hommes.
+Récupérer le trident du roi des mers dans son palais englouti.
+Infiltrer le château du roi démon et rapporter son emblème personnel.
+Capturer le gardien du portail entre les mondes.
+Dérober la pierre noire au sommet de la montagne maudite.
+Détruire l'autel qui protège l'immortalité du grand prêtre.
+Rapporter le cœur du titan endormi sous les montagnes.
+Infiltrer le royaume des ombres et voler le trône du seigneur spectral.
+Voler le soleil et le ramener au donjon avant minuit.
+Capturer le dieu de la mort et lui faire signer un contrat de soumission.
+Détruire la lune sans provoquer de marée.
+Rapporter le cœur du monde depuis le centre de la Terre.
+Vaincre les sept dieux anciens en combat singulier.
+Voler le trône du roi des enfers pendant qu'il y siège.
+Capturer tous les dragons du monde dans une seule cage.
+Remonter le temps pour empêcher la naissance du premier héros.
+Dérober la couronne de l'éternité au dieu du destin.
+Faire disparaître la mort du royaume pendant cent ans.
+Capturer un éclair vivant dans une bouteille.
+Détruire le paradis et rapporter les clés de ses portes.
+Voler les ailes d'un ange sans qu'il s'en aperçoive.
+Faire tomber le royaume des elfes en une seule nuit.
+Réveiller le titan qui soutient le monde et lui voler son orteil.
+Capturer le vent du Nord et l'enfermer dans une lanterne.
+Dérober le premier mot jamais prononcé par un être vivant.
+Vaincre le Seigneur du Mal dans un duel et lui rapporter sa propre tête.
+Trouver le bout du monde et y planter le drapeau du donjon.
+Faire exploser le soleil sans que personne ne remarque sa disparition.
+Infiltrer le royaume des dieux et voler leur recette de l'immortalité.
+Capturer le cauchemar qui hante tous les êtres vivants.
+Détruire le temps lui-même et rapporter ses derniers instants.
+Voler l'âme du roi des morts sans entrer dans son royaume.
+Faire pleurer une statue vieille de dix mille ans.
+Rapporter une goutte de sang du créateur de l'univers.
+Éteindre tous les volcans du monde en soufflant dessus.
+Capturer l'ombre de chaque habitant du royaume.
+Dérober le pouvoir de la magie à tous les sorciers du monde.
+Faire revenir à la vie le premier mort de l'histoire.
+Voler le secret de la création des étoiles.
+Vaincre une armée infinie avec un seul gobelin.
+Capturer le destin et lui faire changer le résultat d'une prophétie.
+Détruire toutes les dimensions parallèles sauf celle du Seigneur.
+Trouver une porte menant à nulle part et en rapporter la clé.
+Faire disparaître le concept même de la lumière.
+Dérober le dernier souffle du dragon originel.
+Construire une échelle jusqu'au ciel et voler le plafond du paradis.
+Capturer le dieu de la magie et lui faire apprendre la magie gobeline.
+Conquérir l'univers entier avant le prochain petit-déjeuner du Seigneur.
+Forger une arme avec le cœur du premier dragon et le sang d'un dieu.
+Récupérer la couronne des sept enfers gardée par les anciens démons.
+Conquérir les neuf royaumes et faire flotter la bannière du Seigneur sur chaque capitale.
+Réveiller le Titan primordial et le soumettre à la volonté du Seigneur.
+Dérober l'épée divine capable de tuer les dieux immortels.
+Capturer le dernier phénix et s'emparer de sa flamme éternelle.
+Ouvrir les portes du royaume des morts et en prendre le contrôle.
+Récupérer les sept fragments de l'âme du premier démon.
+Détruire le sceau ancestral qui maintient les dieux prisonniers.
+Vaincre le roi des dragons et prendre sa place sur le trône.
+Voler le livre interdit contenant le véritable nom du créateur.
+Conquérir la forteresse céleste et planter l'étendard du Seigneur au sommet.
+Récupérer le sceptre du chaos enfoui dans les ruines du monde oublié.
+Capturer les quatre seigneurs élémentaires et les obliger à prêter allégeance.
+Réunir les treize reliques maudites pour invoquer le dieu de la destruction.
+Détruire la source de lumière qui protège éternellement le royaume des hommes.
+Trouver et voler le cœur de l'univers au gardien des dimensions.
+Faire tomber le royaume des dieux et rapporter leurs couronnes au donjon.
+Libérer le démon originel de sa prison éternelle et conclure un pacte avec lui.
+Rapporter au Seigneur le pouvoir absolu capable de soumettre toute la création.
+Voler le pantalon du roi pendant son discours de couronnement.
+Faire élire un gobelin comme grand prêtre du temple royal.
+Remplacer tous les chevaux du royaume par des chèvres.
+Convaincre un dragon qu'il est en réalité une grosse poule.
+Dérober la perruque du grand archimage sans qu'il s'en aperçoive.
+Faire construire une statue du Seigneur avec 300 kilos de fromage.
+Infiltrer le banquet royal déguisé en dinde rôtie.
+Apprendre à 50 squelettes à danser la gigue.
+Faire croire au roi que son château est hanté par son propre grand-père.
+Voler toutes les cuillères du royaume avant le prochain banquet.
+Remplacer le trône royal par des toilettes dorées.
+Convaincre un troll de participer à un concours de beauté.
+Capturer le coq royal et lui apprendre à chanter l'hymne du Seigneur.
+Faire passer un ogre pour le nouvel ambassadeur des elfes.
+Dérober le dentier du roi des vampires pendant son sommeil.
+Peindre les fesses du dragon royal en rose sans le réveiller.
+Organiser une course de limaces dans la cour du château ennemi.
+Faire croire aux chevaliers que leurs épées sont ensorcelées et attirent les pigeons.
+Remplacer la statue du héros national par une énorme sculpture de navet.
+Faire livrer 100 tonneaux de cornichons au roi des nains avec une lettre d'amour du Seigneur.

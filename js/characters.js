@@ -1,12 +1,7 @@
-/* Le gobelin, le Seigneur et les personnages secondaires. */
+/* Répliques illustrées du gobelin et du Seigneur du Mal. */
 CPPC.characters = (() => {
   const esc = s => CPPC.cards.esc(s);
-  const line = k => CPPC.rules.pick(CPPC.DATA.events.reactions[k]);
-  /* humeur : calme | colere | content */
-  const lord = (text, mood = 'calme') =>
-    `<div class="speech lord ${mood}"><div class="portrait"><img src="${CPPC.PATHS.seigneur}" alt="Le Seigneur du Mal"><i></i><i></i></div><p>${esc(text)}</p></div>`;
-  const goblin = (text, mood = 'calme') =>
-    `<div class="speech goblin ${mood}"><div class="portrait"><img src="${CPPC.PATHS.gobelin}" alt="Le gobelin"></div><p>${esc(text)}</p></div>`;
-  const power = id => CPPC.DATA.characters.pouvoirs.find(p => p.id === id);
-  return { lord, goblin, line, power };
+  const lord = text => `<div class="speech lord"><div class="portrait"><img src="${CPPC.PATHS.seigneur}" alt="Le Seigneur du Mal"><i></i><i></i></div><p>${esc(text)}</p></div>`;
+  const goblin = text => `<div class="speech goblin"><div class="portrait"><img src="${CPPC.PATHS.gobelin}" alt="Le gobelin"></div><p>${esc(text)}</p></div>`;
+  return { lord, goblin };
 })();

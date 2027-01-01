@@ -34,3 +34,7 @@ body.shake{animation:shake .45s}
 body.calme *,body.calme *::before{animation:none!important;transition:none!important}
 body.calme #sparks{display:none}
 @media (prefers-reduced-motion:reduce){#sparks{display:none}}
+/* Main du gobelin : la nouvelle carte apparaît en fondu, sans mouvement. */
+.o-cards .card,.enter .o-cards .card{animation:none}
+.o-cards .card.flip,.enter .o-cards .card.flip{animation:fondu .35s ease-out}
+@keyframes fondu{from{opacity:0}}

@@ -1,4 +1,4 @@
-/* Mode « un téléphone par joueur » : la main du gobelin ou le pupitre du Seigneur.
+/* Autour de la table : la main du gobelin ou la fiche du Seigneur du Mal.
    Reprend le fonctionnement d'origine : toucher une carte la grise, toucher encore la remplace ;
    toucher un jeton fait crier le gobelin et le floute. */
 (() => {
@@ -15,9 +15,14 @@
     });
     return list.length ? R.pick(list) : null;
   }
+  /* Une quête par ligne : Quête | Catastrophe (la catastrophe est facultative). */
+  const quests = () => lines('quetes').map(l => {
+    const i = l.indexOf('|');
+    return i < 0 ? { quest: l, cata: '' } : { quest: l.slice(0, i).trim(), cata: l.slice(i + 1).trim() };
+  }).filter(x => x.quest);
   const MAX = 5;
   const player = i => ({ name: `Gobelin ${i + 1}`, lives: [true, true, true], patience: MAX });
-  const loadLord = () => lord || (lord = store.get('lord', null) || { players: [0, 1, 2, 3].map(player), quest: '' });
+  const loadLord = () => lord || (lord = store.get('lord', null) || { players: [0, 1, 2, 3].map(player), quest: '', cata: '' });
   const saveLord = () => store.set('lord', lord);
 
   const faces = () => CPPC.MANIFEST.trombines;
@@ -29,30 +34,47 @@
     return out;
   }
 
+  function paintCoin(i) {
+    const el = document.querySelectorAll('.o-coins .coin')[i], lost = t.coins[i].lost;
+    el.classList.toggle('lost', lost);
+    el.setAttribute('aria-label', `Vie ${i + 1}${lost ? ', perdue' : ''}`);
+  }
+
+  /* Vies du gobelin : les jetons de COINS/ (les trombines servent à la fiche du Seigneur). */
+  const coins = () => CPPC.MANIFEST.jetons.length ? CPPC.MANIFEST.jetons : faces();
+  const coinSrc = f => CPPC.MANIFEST.jetons.length ? CPPC.PATHS.jetons + encodeURIComponent(f) : faceSrc(f);
+  function drawCoins(n) {
+    const out = [];
+    while (out.length < n) out.push(R.draw(coins(), out));
+    return out;
+  }
+
   function fresh() {
     const all = K.all(), hand = [];
     while (hand.length < 3) hand.push(R.draw(all, hand));
-    return { hand, coins: drawFaces(3).map(f => ({ f, lost: false })), comp: competence(), used: false };
+    return { hand, coins: drawCoins(3).map(f => ({ f, lost: false })), comp: competence(), used: false };
   }
   const save = () => store.set('table', t);
   function open() {
-    ui.screen(`${P.lord('Sur ce parchemin magique, qui es-tu ?')}
-      <div class="menu"><button class="plank" data-a="table.goblin">Un gobelin<small>Mes cartes et mes jetons</small></button>
-      <button class="plank" data-a="table.lord">Le Seigneur<small>Joueurs, vies et quêtes</small></button></div>`, { title: 'Autour de la table' });
+    ui.screen(`${P.goblin('Comment on s’organise, cette fois ? Que je sache qui accuser.')}
+      <figure class="qr"><img src="assets/images/icons/qr-code.png" alt="QR code du jeu" width="900" height="900"><figcaption>Scannez pour ouvrir le jeu</figcaption></figure>
+      ${P.lord('Sur ce parchemin magique, qui es-tu ?')}
+      <div class="menu"><button class="plank" data-a="table.goblin">Un misérable Gobelin, à votre service, Ô Seigneur du Mal</button>
+      <button class="plank dark" data-a="table.lord">Le Seigneur du Mal ! Tremblez, misérables vermines !</button></div>`, { title: 'Autour de la table', back: 'home' });
   }
   function goblin() {
     if (!t) t = store.get('table', null) || fresh();
     const all = K.all();
     t.hand = t.hand.map(c => all.includes(c) ? c : R.draw(all, t.hand));
-    /* Partie enregistrée avec d'anciennes images : on tire de nouvelles trombines. */
-    t.coins.forEach(c => { if (!faces().includes(c.f)) c.f = R.draw(faces(), t.coins.map(x => x.f)); });
+    /* Partie enregistrée avec d'anciennes images : on tire de nouveaux jetons. */
+    t.coins.forEach(c => { if (!coins().includes(c.f)) c.f = R.draw(coins(), t.coins.map(x => x.f)); });
     if (t.comp === undefined) { t.comp = competence(); t.used = false; }
     save();
     const c = t.comp;
     /* Agencement de Welcome.php + Gallery.php : jetons empilés, puis une carte pleine largeur par écran. */
     ui.screen(`
       <div class="orig">
-        <div class="o-coins">${t.coins.map((c, i) => `<button type="button" class="coin ${c.lost ? 'lost' : ''}" data-a="table.coin" data-v="${i}" aria-label="Jeton de grâce ${i + 1}${c.lost ? ', perdu' : ''}"><img src="${faceSrc(c.f)}" alt=""></button>`).join('')}</div>
+        <div class="o-coins">${t.coins.map((c, i) => `<button type="button" class="coin ${c.lost ? 'lost' : ''}" data-a="table.coin" data-v="${i}" aria-label="Vie ${i + 1}${c.lost ? ', perdue' : ''}"><img src="${coinSrc(c.f)}" alt=""></button>`).join('')}</div>
         <div class="o-cards">${t.hand.map((c, i) => `<button type="button" class="card ${armed === i ? 'armed' : ''}" data-a="table.card" data-v="${i}"><img src="${K.src(c)}" alt="" draggable="false"></button><h1>${esc(c)}</h1>`).join('')}</div>
         <div class="o-extra">
           ${c ? `<div class="power ${t.used ? 'off' : ''}"><div><b>${esc(c.nom)}</b><p>${esc(c.def)}</p></div>${t.used ? '<em>déjà utilisée</em>' : '<button class="small-btn" data-a="table.ask">Utiliser</button>'}</div>` : ''}
@@ -82,6 +104,7 @@
 
   function seigneur() {
     loadLord();
+    if (lord.cata === undefined) lord.cata = '';
     lord.players.forEach(p => { if (p.patience === undefined) p.patience = MAX; });
     lord.players.forEach(p => { if (!faces().includes(p.face)) p.face = drawFaces(1, lord.players.map(x => x.face))[0]; });
     saveLord();
@@ -91,9 +114,14 @@
         <div><textarea id="quest" rows="3" placeholder="Touchez le parchemin, ou écrivez votre quête…">${esc(lord.quest)}</textarea>
         <button type="button" class="parchment" data-a="table.quest" aria-label="Tirer une quête au hasard"><img src="${CPPC.PATHS.parchemin}" alt=""></button></div>
       </div>
+      <div class="quest">
+        <label for="cata">Catastrophe</label>
+        <div><textarea id="cata" rows="3" placeholder="Ce qui a mal tourné…">${esc(lord.cata)}</textarea></div>
+      </div>
       <ul class="roster">${lord.players.map((p, i) => `<li>
         <input data-player="${i}" value="${esc(p.name)}" maxlength="16" aria-label="Nom du joueur ${i + 1}">
-        <div class="lives">${p.lives.map((alive, j) => `<button type="button" class="life" data-a="table.life" data-v="${i}-${j}" aria-label="Vie ${j + 1} : ${alive ? 'intacte' : 'perdue'}"><img src="${alive ? faceSrc(p.face) : CPPC.PATHS.crane}" alt=""></button>`).join('')}</div>
+        <div class="lives-box"><span>Vies <b>${p.lives.filter(Boolean).length}/${p.lives.length}</b></span>
+        <div class="lives">${p.lives.map((alive, j) => `<button type="button" class="life ${alive ? '' : 'lost'}" data-a="table.life" data-v="${i}-${j}" aria-label="Vie ${j + 1} : ${alive ? 'intacte' : 'perdue'}"><img src="${alive ? faceSrc(p.face) : CPPC.PATHS.crane}" alt=""></button>`).join('')}</div></div>
         ${meter(p, i)}
       </li>`).join('')}</ul>
       <div class="actions"><button class="small-btn" data-a="table.add" ${lord.players.length >= 10 ? 'disabled' : ''}>+ Joueur</button><button class="small-btn" data-a="table.remove" ${lord.players.length <= 1 ? 'disabled' : ''}>− Joueur</button></div>
@@ -103,6 +131,7 @@
   document.addEventListener('input', e => {
     if (!lord) return;
     if (e.target.id === 'quest') lord.quest = e.target.value;
+    else if (e.target.id === 'cata') lord.cata = e.target.value;
     else if (e.target.dataset.player !== undefined) lord.players[+e.target.dataset.player].name = e.target.value;
     else return;
     saveLord();
@@ -112,29 +141,45 @@
     'table.open': () => { armed = null; open(); },
     'table.goblin': goblin,
     'table.lord': seigneur,
+    /* La main est modifiée sur place (sans redessiner l'écran) : rien ne défile. */
     'table.card': v => {
-      const i = +v;
-      if (armed !== i) { armed = i; return goblin(); }
+      const i = +v, all = document.querySelectorAll('.o-cards .card'), el = all[i];
+      if (el.dataset.busy) return;
+      if (armed !== i) { all.forEach(c => c.classList.remove('armed')); armed = i; el.classList.add('armed'); return; }
       audio.carte();
-      const all = K.all();
-      t.hand[i] = R.draw(all, t.hand);
-      armed = null; goblin();
-      const el = document.querySelectorAll('.o-cards .card')[i]; if (el) el.classList.add('flip');
+      armed = null; el.dataset.busy = '1';
+      const next = R.draw(K.all(), t.hand);
+      t.hand[i] = next; save();
+      const pre = new Image();
+      pre.onload = pre.onerror = () => {
+        el.querySelector('img').src = K.src(next);
+        el.nextElementSibling.textContent = next;
+        el.classList.remove('armed', 'flip'); void el.offsetWidth; el.classList.add('flip');
+        delete el.dataset.busy;
+      };
+      pre.src = K.src(next);
     },
     'table.coin': v => {
       const c = t.coins[+v];
-      if (c.lost) return ui.modal(`<h2>Rendre ce jeton ?</h2><button class="plank" data-a="table.restore" data-v="${+v}">Oui, erreur de Regard</button><button class="plank gold" data-a="close">Non</button>`);
-      c.lost = true; audio.cri(+v); ui.flash('red'); ui.shake(); goblin();
+      if (c.lost) return ui.modal(`<h2>Rendre cette vie ?</h2><button class="plank" data-a="table.restore" data-v="${+v}">Oui, erreur de Regard</button><button class="plank gold" data-a="close">Non</button>`);
+      c.lost = true; save(); audio.cri(+v); ui.flash('red');
+      if (CPPC.settings.vibre && navigator.vibrate) navigator.vibrate([80, 40, 120]);
+      paintCoin(+v);
     },
-    'table.restore': v => { t.coins[+v].lost = false; goblin(); },
+    'table.restore': v => { t.coins[+v].lost = false; save(); paintCoin(+v); },
     'table.ask': () => ui.modal(`<h2>${esc(t.comp.nom)}</h2><p>${esc(t.comp.def)}</p><p>Une seule fois par partie. On l’utilise ?</p><button class="plank gold" data-a="table.use">Oui, maintenant</button><button class="plank" data-a="close">Pas encore</button>`),
-    'table.use': () => { t.used = true; audio.sfx('magie'); ui.flash('magic'); goblin(); },
+    'table.use': () => {
+      t.used = true; save(); audio.sfx('magie'); ui.flash('magic');
+      const box = document.querySelector('.o-extra .power');
+      box.classList.add('off'); box.querySelector('button').outerHTML = '<em>déjà utilisée</em>';
+    },
     'table.newask': () => ui.modal('<h2>Nouvelle partie ?</h2><p>Nouvelles cartes, nouveaux jetons.</p><button class="plank" data-a="table.new">Oui</button><button class="plank gold" data-a="close">Non</button>'),
     'table.new': () => { t = fresh(); armed = null; goblin(); },
     'table.quest': () => {
-      const all = lines('quetes'), other = all.filter(q => q !== lord.quest);
+      const all = quests(), other = all.filter(q => q.quest !== lord.quest);
       if (!all.length) return;
-      lord.quest = R.pick(other.length ? other : all); saveLord(); audio.sfx('magie'); seigneur();
+      const q = R.pick(other.length ? other : all);
+      lord.quest = q.quest; lord.cata = q.cata; saveLord(); audio.sfx('magie'); seigneur();
     },
     'table.life': v => { const [i, j] = v.split('-').map(Number); const l = lord.players[i].lives; l[j] = !l[j]; saveLord(); seigneur(); },
     'table.faces': () => { const f = drawFaces(lord.players.length); lord.players.forEach((p, i) => p.face = f[i]); saveLord(); audio.sfx('magie'); seigneur(); },

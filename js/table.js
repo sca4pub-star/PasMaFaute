@@ -40,14 +40,26 @@
     el.setAttribute('aria-label', `Vie ${i + 1}${lost ? ', perdue' : ''}`);
   }
 
-  /* Vies du gobelin : les jetons de COINS/ (les trombines servent à la fiche du Seigneur). */
-  const coins = () => CPPC.MANIFEST.jetons.length ? CPPC.MANIFEST.jetons : faces();
-  const coinSrc = f => CPPC.MANIFEST.jetons.length ? CPPC.PATHS.jetons + encodeURIComponent(f) : faceSrc(f);
+  /* Vies du gobelin : COINS/ (jetons) ou trombines/, selon les Options.
+     Si le dossier choisi est vide, on prend l'autre. */
+  const useFaces = () => (CPPC.settings.vies === 'trombines' && faces().length > 0) || !CPPC.MANIFEST.jetons.length;
+  const coins = () => useFaces() ? faces() : CPPC.MANIFEST.jetons;
+  const coinSrc = f => useFaces() ? faceSrc(f) : CPPC.PATHS.jetons + encodeURIComponent(f);
   function drawCoins(n) {
     const out = [];
     while (out.length < n) out.push(R.draw(coins(), out));
     return out;
   }
+
+  /* Change les images des vies sans redessiner la page (les vies perdues le restent). */
+  CPPC.refreshCoins = () => {
+    const box = document.querySelector('.o-coins');
+    if (!t || !box) return;
+    t.coins.forEach(c => { if (!coins().includes(c.f)) c.f = R.draw(coins(), t.coins.map(x => x.f)); });
+    save();
+    box.classList.toggle('faces', useFaces());
+    box.querySelectorAll('img').forEach((img, i) => img.src = coinSrc(t.coins[i].f));
+  };
 
   function fresh() {
     const all = K.all(), hand = [];
@@ -56,11 +68,11 @@
   }
   const save = () => store.set('table', t);
   function open() {
-    ui.screen(`${P.goblin('Comment on s’organise, cette fois ? Que je sache qui accuser.')}
-      <figure class="qr"><img src="assets/images/icons/qr-code.png" alt="QR code du jeu" width="900" height="900"><figcaption>Scannez pour ouvrir le jeu</figcaption></figure>
-      ${P.lord('Sur ce parchemin magique, qui es-tu ?')}
+    ui.screen(`${P.lord('Sur ce parchemin magique, qui es-tu ?')}
       <div class="menu"><button class="plank" data-a="table.goblin">Un misérable Gobelin, à votre service, Ô Seigneur du Mal</button>
-      <button class="plank dark" data-a="table.lord">Le Seigneur du Mal ! Tremblez, misérables vermines !</button></div>`, { title: 'Autour de la table', back: 'home' });
+      <button class="plank dark" data-a="table.lord">Le Seigneur du Mal ! Tremblez, misérables vermines !</button></div>
+      ${P.goblin('Comment on s’organise, cette fois ? Que je sache qui accuser.')}
+      <figure class="qr"><img src="assets/images/icons/qr-code.png" alt="QR code du jeu" width="900" height="900"><figcaption>Scannez pour ouvrir le jeu</figcaption></figure>`, { title: 'Autour de la table', back: 'home' });
   }
   function goblin() {
     if (!t) t = store.get('table', null) || fresh();
@@ -74,7 +86,7 @@
     /* Agencement de Welcome.php + Gallery.php : jetons empilés, puis une carte pleine largeur par écran. */
     ui.screen(`
       <div class="orig">
-        <div class="o-coins">${t.coins.map((c, i) => `<button type="button" class="coin ${c.lost ? 'lost' : ''}" data-a="table.coin" data-v="${i}" aria-label="Vie ${i + 1}${c.lost ? ', perdue' : ''}"><img src="${coinSrc(c.f)}" alt=""></button>`).join('')}</div>
+        <div class="o-coins ${useFaces() ? 'faces' : ''}">${t.coins.map((c, i) => `<button type="button" class="coin ${c.lost ? 'lost' : ''}" data-a="table.coin" data-v="${i}" aria-label="Vie ${i + 1}${c.lost ? ', perdue' : ''}"><img src="${coinSrc(c.f)}" alt=""></button>`).join('')}</div>
         <div class="o-cards">${t.hand.map((c, i) => `<button type="button" class="card ${armed === i ? 'armed' : ''}" data-a="table.card" data-v="${i}"><img src="${K.src(c)}" alt="" draggable="false"></button><h1>${esc(c)}</h1>`).join('')}</div>
         <div class="o-extra">
           ${c ? `<div class="power ${t.used ? 'off' : ''}"><div><b>${esc(c.nom)}</b><p>${esc(c.def)}</p></div>${t.used ? '<em>déjà utilisée</em>' : '<button class="small-btn" data-a="table.ask">Utiliser</button>'}</div>` : ''}

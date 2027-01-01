@@ -4,7 +4,7 @@ Jeu d'ambiance autour de la table, un téléphone par joueur. HTML, CSS et JavaS
 
 ## Jouer
 **JOUER** ouvre « Autour de la table » (avec le QR code à faire scanner).
-- **Gobelin** : 3 vies (jetons tirés de `COINS/`), 3 cartes, une compétence à usage unique. Toucher une carte la grise, toucher encore la remplace.
+- **Gobelin** : 3 vies (images de `COINS/` ou de `trombines/`, au choix dans les Options), 3 cartes, une compétence à usage unique. Toucher une carte la grise, toucher encore la remplace.
 - **Seigneur du Mal** : quête et catastrophe, puis pour chaque joueur son nom, ses vies (tête ↔ crâne) et sa patience (0 à 5 bougies).
 
 Les téléphones ne communiquent pas entre eux.
@@ -13,7 +13,7 @@ Les téléphones ne communiquent pas entre eux.
 | Élément | Emplacement |
 |---|---|
 | Cartes (le nom du fichier est le titre) | `IMAGES/` |
-| Vies du gobelin | `COINS/` |
+| Vies du gobelin | `COINS/` ou `trombines/` (réglage « Vies du gobelin ») |
 | Têtes des joueurs (fiche du Seigneur) | `trombines/` |
 | Cris | `SONS/` |
 | Quêtes | `quetes.txt` : `Quête | Catastrophe` (catastrophe facultative) |

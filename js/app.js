@@ -6,7 +6,7 @@
     set(k, v) { try { v === null ? localStorage.removeItem('cppc.' + k) : localStorage.setItem('cppc.' + k, JSON.stringify(v)); } catch (e) {} }
   };
   CPPC.store = store;
-  CPPC.settings = Object.assign({ sons: true, musique: false, volume: .8, vibre: true, calme: matchMedia('(prefers-reduced-motion: reduce)').matches }, store.get('settings', {}));
+  CPPC.settings = Object.assign({ sons: true, musique: false, volume: .8, vibre: true, vies: 'jetons', calme: matchMedia('(prefers-reduced-motion: reduce)').matches }, store.get('settings', {}));
   const actions = CPPC.actions = {};
   store.set('shared', null); // ancienne partie « appareil partagé »
 
@@ -32,6 +32,7 @@
     ui.modal(`<h2>Options</h2>
       ${check('sons', 'Bruitages et cris')}${check('musique', 'Musique d’ambiance')}
       <label class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"></label>
+      <label class="row"><span>Vies du gobelin</span><select data-set="vies">${[['jetons', 'Jetons'], ['trombines', 'Trombines']].map(([v, n]) => `<option value="${v}" ${s.vies === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${check('vibre', 'Vibrations')}${check('calme', 'Réduire les animations')}
       <button class="link" data-a="fullscreen">Plein écran</button>
       <button class="link" data-a="about">Crédits</button>
@@ -56,10 +57,11 @@
   document.addEventListener('change', e => {
     const k = e.target.dataset.set; if (!k) return;
     const s = CPPC.settings;
-    s[k] = e.target.type === 'checkbox' ? e.target.checked : +e.target.value;
+    s[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'range' ? +e.target.value : e.target.value;
     store.set('settings', s);
     document.body.classList.toggle('calme', s.calme);
-    CPPC.audio.music();
+    if (k === 'vies') CPPC.refreshCoins();
+    if (k === 'musique' || k === 'volume') CPPC.audio.music();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') ui.close(); });
 

@@ -182,3 +182,4 @@ main:has(>.orig){max-width:none;padding:calc(8 * var(--u)) calc(8 * var(--u)) 40
 .lives-box>span{color:var(--or);font-size:.95rem}
 .life.lost{border-color:#808080;background:#333}
 .life.lost img{filter:grayscale(1) brightness(.85)}
+.o-coins.faces .coin img{aspect-ratio:1;object-fit:cover;border-radius:50%}

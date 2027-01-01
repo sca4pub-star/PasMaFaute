@@ -1,7 +1,7 @@
 /* Fonctionnement hors ligne : réseau d'abord (pour les mises à jour), cache en secours. */
 self.window = self;
 importScripts('js/assets-manifest.js');
-const CACHE = 'cppc-v8';
+const CACHE = 'cppc-v9';
 const L = (dir, a) => a.map(f => dir + encodeURIComponent(f));
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/animations.css',
   ...['data', 'assets-manifest', 'audio', 'rules', 'cards', 'characters', 'app', 'table'].map(n => `js/${n}.js`),

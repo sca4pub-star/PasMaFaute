@@ -40,4 +40,18 @@ Le Vol de couronne | Volez une compétence déjà utilisée par un gobelin et co
 Le Miroir Maudit | Retournez intégralement contre son propriétaire la prochaine compétence utilisée contre vous.
 La Légion des Damnés | Choisissez trois gobelins. Ils deviennent vos serviteurs et doivent vous fournir un alibi collectif à votre prochaine accusation.
 L'Œil Omniscient | Consultez toutes les mains des gobelins et choisissez une compétence ou une carte à leur faire défausser.
+La Double Peine | Désignez un gobelin : sa prochaine faute lui vaudra deux avertissements au lieu d'un.
 La Marque du Traître | Désignez un gobelin. Jusqu'à la fin de la partie, toutes ses accusations commencent par « Je suis probablement coupable, mais… ».
+Gros Nul | Vous n'avez aucune compétence particulière... 
+Le Bouffon Royal | Faites rire le Seigneur du Mal. S'il rit, il doit vous laisser vous défendre une seconde fois.
+La Mauvaise Foi | Vous pouvez contester une preuve sans avoir à fournir la moindre explication. 
+Le Saboteur | Annulez la prochaine compétence d'un gobelin avant même qu'il ne puisse l'utiliser.
+Le Retour des Enfers | Si vous êtes éliminé, revenez immédiatement en jeu et retirez un avertissement à votre compteur.
+La Danse de la Honte | Votre accusateur doit effectuer une danse ridicule avant de poursuivre son accusation.
+Le Fanatique | Choisissez un gobelin qui doit terminer chacune de ses phrases par « Gloire au Seigneur du Mal ! »
+Le Gobelin Pleurnichard | Pleurez pendant 20 secondes en racontant votre enfance misérable. Le Seigneur du Mal se montrera indulgent.
+La Crise de Folie | Le Gobelin de votre choix doit parler dr lui-même à la troisième personne jusqu’à la fin de la manche
+Le Tic Incontrôlable | Désignez un gobelin qui doit commencer chacune de ses phrases par « Alors, techniquement… ».
+Le Bavard Maudit | Désignez un gobelin qui doit terminer chacune de ses phrases par « Enfin, c'est mon avis… ».
+Le Gobelin de mauvaise foi | Désignez un gobelin qui doit placer « Je dis ça, je dis rien… » dans chacune de ses interventions.
+Le Complotiste du Donjon | Désignez un gobelin qui doit ajouter « Tout ça est une manipulation des trolls ! » à chaque défense.

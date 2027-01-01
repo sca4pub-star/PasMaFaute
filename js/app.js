@@ -26,6 +26,20 @@
     flash(kind) { const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = CPPC.settings.calme ? '' : kind; },
   };
 
+  /* D'où vient la liste des fichiers, et fichiers de IMAGES/ que le jeu ne peut pas utiliser. */
+  let source = 'liste du jeu (js/assets-manifest.js)', ignored = [];
+  function cardCount() {
+    const files = CPPC.MANIFEST.cartes, titles = files.map(CPPC.cards.title);
+    const twins = [...new Set(titles.filter((x, i) => titles.indexOf(x) !== i))];
+    const names = a => a.map(CPPC.cards.esc).join(', ');
+    return `<div class="count">
+      <div class="row"><span>Images prises en compte (IMAGES)</span><b id="count">${files.length}</b></div>
+      <small>Source : ${source}</small>
+      ${ignored.length ? `<small class="warn">Ignorés (format non reconnu ou sous-dossier) : ${names(ignored)}</small>` : ''}
+      ${twins.length ? `<small class="warn">Même nom en plusieurs formats, un seul affiché : ${names(twins)}</small>` : ''}
+    </div>`;
+  }
+
   function options() {
     const s = CPPC.settings;
     const check = (k, label) => `<label class="row"><span>${label}</span><input type="checkbox" data-set="${k}" ${s[k] ? 'checked' : ''}></label>`;
@@ -34,6 +48,7 @@
       <label class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"></label>
       <label class="row"><span>Vies du gobelin</span><select data-set="vies">${[['jetons', 'Jetons'], ['trombines', 'Trombines']].map(([v, n]) => `<option value="${v}" ${s.vies === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${check('vibre', 'Vibrations')}${check('calme', 'Réduire les animations')}
+      ${cardCount()}
       <button class="link" data-a="fullscreen">Plein écran</button>
       <button class="link" data-a="about">Crédits</button>
       <button class="plank" data-a="close">Fermer</button>`);
@@ -95,6 +110,7 @@
       const found = paths.filter(p => { const s = p.split('/'); return s.length === 2 && s[0].toLowerCase() === dir && s[1][0] !== '.' && ext.test(s[1]); });
       if (!found.length) return;
       CPPC.PATHS[key] = found[0].split('/')[0] + '/';
+      if (key === 'cartes') ignored = paths.filter(p => { const s = p.split('/'); return s[0].toLowerCase() === dir && s[s.length - 1][0] !== '.' && !(s.length === 2 && ext.test(p)); }).map(p => p.slice(p.indexOf('/') + 1));
       CPPC.MANIFEST[key] = found.filter(p => p.startsWith(CPPC.PATHS[key])).map(p => p.split('/')[1]).sort((a, b) => a.localeCompare(b));
     });
   }
@@ -104,13 +120,13 @@
     const first = location.pathname.split('/')[1];
     const repo = first && !first.includes('.') ? first : host;
     const saved = store.get('listing.' + repo, null);
-    if (saved) applyListing(saved);
+    if (saved) { applyListing(saved); source = 'dernière lecture de GitHub'; }
     fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`)
-      .then(r => r.ok ? r.json() : null)
+      .then(r => { if (r.ok) return r.json(); if (r.status === 403 || r.status === 429) source += ', limite GitHub atteinte, réessayez dans une heure'; return null; })
       .then(d => {
         if (!d || !d.tree) return;
-        const paths = d.tree.filter(x => x.type === 'blob' && x.path.split('/').length === 2).map(x => x.path);
-        store.set('listing.' + repo, paths); applyListing(paths);
+        const paths = d.tree.filter(x => x.type === 'blob' && x.path.includes('/')).map(x => x.path);
+        store.set('listing.' + repo, paths); applyListing(paths); source = 'dossier GitHub, lu à l’instant';
       }).catch(() => {});
   }
 

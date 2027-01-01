@@ -183,3 +183,7 @@ main:has(>.orig){max-width:none;padding:calc(8 * var(--u)) calc(8 * var(--u)) 40
 .life.lost{border-color:#808080;background:#333}
 .life.lost img{filter:grayscale(1) brightness(.85)}
 .o-coins.faces .coin img{aspect-ratio:1;object-fit:cover;border-radius:50%}
+.count{text-align:left;border-top:1px solid #b8762f66;border-bottom:1px solid #b8762f66;padding:6px 0}
+.count b{color:var(--or);font-size:1.4rem}
+.count small{display:block;opacity:.8;overflow-wrap:anywhere}
+.count small.warn{color:#ff8a93;opacity:1}

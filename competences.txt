@@ -1,15 +1,43 @@
 Retour à l'envoyeur | Quand on vous accuse, renvoyez immédiatement l'accusation à son auteur.
-Grosses larmes | Annulez le prochain Regard Noir qui vous vise.
+Grosses larmes | Annulez le prochain avertissement du Seigneur du Mal qui vous vise.
 Fond de tiroir | Défaussez toute votre main et repiochez.
-Lèche-bottes | Faites un compliment au Seigneur : il doit vous écouter jusqu'au bout.
-
+Lèche-bottes | Faites un compliment au Seigneur du Mal : votre cote de patience remonte !.
 Témoin surprise | Désignez un gobelin qui doit confirmer votre version, sans hésiter.
 Trou de mémoire | Faites comme si la dernière accusation n'avait jamais été prononcée.
-Échange discret | Échangez une de vos cartes avec celle d'un autre gobelin.
-Bâillon | Un gobelin de votre choix doit se taire jusqu'à la fin de la manche.
+Objection votre honneur | Vous pouvez annuler la carte d’un autre gobelin.
+Bâillon | Un gobelin de votre choix doit se taire pendant 5 minutes.
 Coup du sort | Obligez l'accusateur à ajouter une deuxième carte à son histoire.
 C'est pas moi, c'est mon jumeau | Niez tout en bloc : un jumeau inconnu endosse la faute.
 Pipeau magique | Chantez votre excuse : personne ne peut vous interrompre.
 Évanouissement | Tombez raide : la parole passe au gobelin de votre gauche.
 Fausse piste | Désignez deux coupables au lieu d'un.
 Sablier truqué | Prenez une minute pour réfléchir avant de répondre.
+Alibi royal | Inventez un ordre signé du Seigneur du Mal qui justifie votre action.
+Bouc émissaire | Désignez un gobelin qui devra se défendre à votre place.
+Mémoire sélective | Choisissez un détail de votre histoire que tout le monde doit oublier.
+Dette de gobelin | Un autre gobelin doit vous fournir un alibi 
+Le grand expert | Exigez que votre accusateur explique lui-même comment il aurait fait mieux.
+Décret du Seigneur | Inventez une nouvelle règle qui vous arrange et prétendez qu'elle existe depuis toujours.
+La roue de la fortune | Désignez trois gobelins : le Seigneur choisit lequel devra se justifier à votre place.
+Promotion surprise | Nommez un gobelin commandant en second : il devient responsable de votre échec.
+La fausse traduction | Traduisez les paroles de votre accusateur en prétendant qu'il vous a en réalité complimenté.
+Le Palantir | Regardez secrètement les cartes d'un gobelin et choisissez-en une qu'il devra défausser.
+Le grand archiviste | Exigez que votre accusateur fournisse une preuve écrite de ses accusations.
+Délégation de pouvoir | Confiez votre défense à un autre gobelin qui doit parler à votre place.
+Le faux règlement | Citez un article de règlement complètement inventé qui vous donne raison.
+Le gobelin philosophe | obligez un gobelin à répondre à la prochaine accusation par une question philosophique impossible à résoudre.
+Excuse ancestrale | Invoquez une tradition gobeline vieille de 400 ans qui autorise exactement ce que vous avez fait.
+Contre-interrogatoire | Posez trois questions à votre accusateur avant de répondre à son accusation.
+Le grand avocat | Choisissez un gobelin qui doit défendre votre innocence comme s'il était votre avocat.
+La potion miracle | Prétendez avoir bu une potion qui vous rend incapable de mentir pendant un tour. Le Seigneur du Mal sera indulgent.
+Le témoin acheté | Offrez une récompense imaginaire à un gobelin pour qu'il confirme votre histoire.
+Trahison magistrale | Annulez une compétence jouée contre vous et retournez immédiatement son effet contre son propriétaire.
+Le Dernier Rire | Si le Seigneur vous condamne, désignez immédiatement un gobelin qui devra partager votre sort.
+Le Jugement des damnés | Tous les gobelins, sauf vous, votent secrètement pour désigner le plus coupable, sauf vous. Le perdant reçoit un avertissement.
+L'Inversion suprême | Transformez un avertissement que vous venez de recevoir en avertissement attribué à votre accusateur.
+L'Ultime Infamie | Vous pouvez annuler une décision du Seigneur. Il doit immédiatement rendre un nouveau verdict, sous les huées de tous les gobelins (par contre ca ne va pas lui plaire)
+Le Vol de couronne | Volez une compétence déjà utilisée par un gobelin et conservez-la pour une utilisation ultérieure.
+Le Miroir Maudit | Retournez intégralement contre son propriétaire la prochaine compétence utilisée contre vous.
+La Légion des Damnés | Choisissez trois gobelins. Ils deviennent vos serviteurs et doivent vous fournir un alibi collectif à votre prochaine accusation.
+L'Œil Omniscient | Consultez toutes les mains des gobelins et choisissez une compétence ou une carte à leur faire défausser.
+La Marque du Traître | Désignez un gobelin. Jusqu'à la fin de la partie, toutes ses accusations commencent par « Je suis probablement coupable, mais… ».
